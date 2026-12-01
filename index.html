@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ca-valencia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pla de tresoreria · Cafeteria El Racó · EAU</title>
+<meta name="description" content="Activitat pas a pas per a modelitzar un pla de tresoreria en Google Sheets. Empresa en l'Aula, CFGM Gestió Administrativa.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c9972f' d='M12 1l3 7 7 .6-5.3 4.6 1.6 7.3L12 16.8 5.7 20.5l1.6-7.3L2 8.6 9 8z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<canvas id="neu" aria-hidden="true"></canvas>
+
+<aside class="sidebar" aria-label="Menú de l'activitat">
+  <div class="garlanda" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="marca">
+    <div class="modul">Empresa en l'Aula · GA</div>
+    <h1>
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#c9972f" d="M12 1l3 7 7 .6-5.3 4.6 1.6 7.3L12 16.8 5.7 20.5l1.6-7.3L2 8.6 9 8z"/></svg>
+      Pla de tresoreria
+    </h1>
+    <div class="cas">Cas: Cafeteria El Racó</div>
+  </div>
+  <div class="progres">
+    <span id="progres-text">0 passos fets</span>
+    <div class="progres-barra"><div id="progres-barra"></div></div>
+  </div>
+  <nav class="menu" id="menu"></nav>
+  <div class="peu-menu">
+    <button type="button" id="btn-idioma" aria-pressed="false" title="Canvia els noms de les funcions si el teu full està en anglés">Fórmules: castellà</button>
+    <button type="button" id="btn-neu" aria-pressed="true">❄ Neu</button>
+    <button type="button" id="btn-reinicia">Reinicia</button>
+  </div>
+</aside>
+
+<main>
+  <div class="barra-sup">
+    <button type="button" id="btn-menu" aria-label="Obri el menú">☰</button>
+    <span id="titol-mobil"></span>
+  </div>
+
+<!-- =========================================================
+     INICI
+     ========================================================= -->
+<section class="pagina" id="inici" data-grup="Comença" data-titol="Presentació" data-ico="★">
+  <div class="etiqueta">Activitat · 4 sessions de 50 minuts</div>
+  <h2>Pla de tresoreria de la Cafeteria El Racó</h2>
+  <p class="entradeta">Ja saps quants clients necessita la cafeteria per no perdre diners. Ara descobriràs per què una empresa amb beneficis pot quedar-se sense diners al compte… i com evitar-ho.</p>
+
+  <div class="caixa nadal">
+    <div class="titol"><span class="estel">★</span> Una pregunta per començar</div>
+    <p>La cafeteria guanya més de <strong>5.500 €</strong> el primer any. Però el 31 de gener la Laia, la propietària, obri l'aplicació del banc i el saldo és <strong style="color:var(--roig)">negatiu</strong>. Com pot ser? Al final d'aquesta activitat ho podràs explicar amb números.</p>
+  </div>
+
+  <h3>Què aprendràs</h3>
+  <ul>
+    <li>Què és un pla de tresoreria i per a què serveix.</li>
+    <li>La diferència entre <strong>ingrés i cobrament</strong>, i entre <strong>despesa i pagament</strong>.</li>
+    <li>A modelitzar en Google Sheets el pla de tresoreria d'un any, mes a mes, amb fórmules enllaçades.</li>
+    <li>A calcular un préstec, l'IVA trimestral i un compte de resultats senzill.</li>
+    <li>A detectar quan faltaran diners i a proposar solucions.</li>
+  </ul>
+
+  <h3>Què construiràs</h3>
+  <p>Un sol fitxer de Google Sheets amb cinc pestanyes connectades. Si canvies una dada a la pestanya <em>Dades</em>, tot el model es recalcula sol.</p>
+  <table class="taula">
+    <thead><tr><th>Pestanya</th><th>Què conté</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Dades</strong></td><td>Totes les xifres del cas. L'única pestanya on s'escriuen números a mà.</td></tr>
+      <tr><td><strong>Prestec</strong></td><td>El quadre del préstec: quota, interessos i capital pendent.</td></tr>
+      <tr><td><strong>Vendes</strong></td><td>La previsió de vendes mes a mes, amb l'IVA i les compres.</td></tr>
+      <tr><td><strong>Tresoreria</strong></td><td>El pla de tresoreria: cobraments, pagaments i saldo de cada mes.</td></tr>
+      <tr><td><strong>Resultats</strong></td><td>El compte de resultats i la comparació entre benefici i diners.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Les quatre sessions</h3>
+  <div class="targetes sessions">
+    <div class="targeta"><h4>Sessió 1</h4><div class="petit">Teoria i dades</div>
+      <ul><li>Què és un pla de tresoreria</li><li>Cobrar no és ingressar</li><li>El cas i la pestanya Dades</li></ul></div>
+    <div class="targeta"><h4>Sessió 2</h4><div class="petit">Préstec i vendes</div>
+      <ul><li>Quadre del préstec</li><li>Previsió de vendes</li></ul></div>
+    <div class="targeta"><h4>Sessió 3</h4><div class="petit">El pla de tresoreria</div>
+      <ul><li>Cobraments</li><li>Pagaments</li><li>Saldos i alertes</li></ul></div>
+    <div class="targeta"><h4>Sessió 4</h4><div class="petit">IVA, resultats i escenaris</div>
+      <ul><li>Liquidació d'IVA</li><li>Compte de resultats</li><li>Benefici o diners?</li><li>Escenaris</li></ul></div>
+  </div>
+
+  <h3>Com funciona aquesta guia</h3>
+  <ul>
+    <li>Fes els passos en ordre. Cada pas indica <strong>en quina pestanya i en quina cel·la</strong> treballes.</li>
+    <li>Les fórmules tenen un botó <strong>Copia</strong>. Però intenta entendre-les abans de copiar-les: després hauràs de fer servir el model.</li>
+    <li>Cada pas acaba amb uns <strong>valors de control</strong>. Si els teus números coincideixen, marca el pas com a fet.</li>
+    <li>Les fórmules estan escrites per a un full en castellà (<code class="in">SUMA</code>, separador <code class="in">;</code>). Si el teu full està en anglés, prem el botó <em>Fórmules</em> del menú.</li>
+  </ul>
+
+  <div class="caixa info">
+    <div class="titol">Després de muntar el model</div>
+    <p>Hi haurà un qüestionari per comprovar que entens el pla i que saps utilitzar-lo per prendre decisions. Les preguntes et demanaran canviar dades i interpretar el resultat, així que guarda bé el teu fitxer.</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     TEORIA
+     ========================================================= -->
+<section class="pagina" id="t1" data-grup="Sessió 1 · Teoria i dades" data-titol="Què és un pla de tresoreria" data-ico="📘">
+  <div class="etiqueta">Teoria 1</div>
+  <h2>Què és un pla de tresoreria?</h2>
+  <p class="entradeta">És una previsió, mes a mes, dels diners que entraran i eixiran de l'empresa, per saber amb antelació si en algun moment faltaran.</p>
+
+  <p>La <strong>tresoreria</strong> són els diners disponibles de l'empresa: el que hi ha a la caixa i als comptes del banc. El <strong>pla de tresoreria</strong> (també anomenat <em>pressupost de tresoreria</em>) és una taula on anotem, per a cada mes:</p>
+  <ul>
+    <li>els <strong>cobraments</strong>: els diners que entren realment (clients que paguen, préstecs rebuts, devolucions…);</li>
+    <li>els <strong>pagaments</strong>: els diners que ixen realment (proveïdors, lloguer, nòmines, impostos, quotes del préstec…);</li>
+    <li>el <strong>saldo</strong>: els diners que quedaran al final del mes.</li>
+  </ul>
+
+  <div class="caixa idea">
+    <div class="titol">💡 La idea clau</div>
+    <p>Moltes empreses no tanquen per falta de beneficis, sinó per <strong>falta de diners en el moment en què els necessiten</strong>. Si un mes no pots pagar les nòmines o el lloguer, tens un problema greu encara que l'any siga rendible.</p>
+  </div>
+
+  <h3>Per a què serveix?</h3>
+  <ul>
+    <li><strong>Anticipar</strong> els mesos en què faltaran diners, i buscar solucions abans que arriben.</li>
+    <li><strong>Negociar</strong> amb el banc: un banc presta més fàcilment a qui demostra que sap quan i quant necessitarà.</li>
+    <li><strong>Decidir</strong> quan es pot fer una inversió o contractar una persona.</li>
+    <li><strong>Controlar</strong>: cada mes es compara el que estava previst amb el que ha passat de veritat.</li>
+  </ul>
+
+  <h3>Un exemple que coneixes: el Nadal de la Marta</h3>
+  <p>La Marta té 17 anys. Rep 40 € de paga cada mes i en guanya 60 més cuidant xiquets els caps de setmana. A l'octubre té 50 € estalviats. Al desembre vol comprar regals (180 €) i anar al sopar de Nadal amb les amigues (25 €). Els seus avis li donen 50 € per Nadal.</p>
+
+  <table class="taula">
+    <thead><tr><th></th><th class="n">Octubre</th><th class="n">Novembre</th><th class="n">Desembre</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Saldo inicial</strong></td><td class="n">50</td><td class="n">80</td><td class="n">110</td></tr>
+      <tr><td>+ Paga i treball</td><td class="n">100</td><td class="n">100</td><td class="n">100</td></tr>
+      <tr><td>+ Regal dels avis</td><td class="n">0</td><td class="n">0</td><td class="n">50</td></tr>
+      <tr><td>− Mòbil i oci</td><td class="n">70</td><td class="n">70</td><td class="n">70</td></tr>
+      <tr><td>− Regals de Nadal</td><td class="n">0</td><td class="n">0</td><td class="n">180</td></tr>
+      <tr><td>− Sopar de Nadal</td><td class="n">0</td><td class="n">0</td><td class="n">25</td></tr>
+      <tr class="total"><td>Saldo final</td><td class="n">80</td><td class="n">110</td><td class="n neg">−15</td></tr>
+    </tbody>
+  </table>
+
+  <p>Si la Marta fa aquest pla a l'octubre, veu que al desembre li faltaran 15 €. Encara és a temps de gastar 8 € menys en oci cada mes, o de buscar regals més barats. Si no el fa, se n'adonarà a la caixa de la botiga. <strong>Una empresa funciona exactament igual</strong>, però amb més files i més diners.</p>
+</section>
+
+<section class="pagina" id="t2" data-grup="Sessió 1 · Teoria i dades" data-titol="Cobrar no és ingressar" data-ico="📘">
+  <div class="etiqueta">Teoria 2</div>
+  <h2>Cobrar no és ingressar, pagar no és gastar</h2>
+  <p class="entradeta">El benefici i la tresoreria es calculen amb criteris diferents. Per això poden donar resultats molt diferents.</p>
+
+  <div class="targetes">
+    <div class="targeta">
+      <h4>Ingrés i despesa</h4>
+      <p class="petit">S'anoten quan es produeix l'operació (quan es ven o es consumeix), encara que es pague més tard. Serveixen per calcular el <strong>benefici</strong>. Aquest criteri s'anomena <em>meritació</em>.</p>
+    </div>
+    <div class="targeta">
+      <h4>Cobrament i pagament</h4>
+      <p class="petit">S'anoten quan els diners entren o ixen del compte. Serveixen per calcular la <strong>tresoreria</strong>. Aquest criteri s'anomena <em>de caixa</em>.</p>
+    </div>
+  </div>
+
+  <h3>Exemples de la Cafeteria El Racó</h3>
+  <table class="taula">
+    <thead><tr><th>Operació</th><th>Al compte de resultats (benefici)</th><th>Al pla de tresoreria (diners)</th></tr></thead>
+    <tbody>
+      <tr><td>Venda d'un café que el client paga en el moment</td><td>Ingrés de 4 € ara</td><td>Cobrament de 4,40 € ara (amb IVA)</td></tr>
+      <tr><td>Càtering per a una empresa, que paga a 30 dies</td><td>Ingrés al mes de la venda</td><td>Cobrament el mes següent</td></tr>
+      <tr><td>Compra de la màquina de café i el mobiliari (9.000 €)</td><td>No és una despesa de cop: es reparteix en 5 anys (<strong>amortització</strong>, 150 € al mes)</td><td>Pagament de tot el dia de la compra</td></tr>
+      <tr><td>Amortització mensual</td><td>Despesa de 150 €</td><td><span class="no">No</span> hi ha pagament</td></tr>
+      <tr><td>Quota mensual del préstec</td><td>Només els <strong>interessos</strong> són despesa</td><td>Pagament de tota la quota (interessos + capital)</td></tr>
+      <tr><td>Préstec que dona el banc</td><td><span class="no">No</span> és un ingrés: és un deute</td><td>Cobrament (entren els diners)</td></tr>
+      <tr><td>IVA que paga el client</td><td><span class="no">No</span> és un ingrés: és d'Hisenda</td><td>Cobrament ara, i pagament a Hisenda en acabar el trimestre</td></tr>
+      <tr><td>Assegurança anual de 600 €</td><td>Despesa de 50 € cada mes</td><td>Pagament de 600 € al gener</td></tr>
+      <tr><td>Fiança del local</td><td><span class="no">No</span> és despesa: la recuperarà en deixar el local</td><td>Pagament</td></tr>
+      <tr><td>Pagues extra de juliol i desembre</td><td>Despesa repartida en 12 mesos</td><td>Pagament al juliol i al desembre</td></tr>
+    </tbody>
+  </table>
+
+  <div class="caixa compte">
+    <div class="titol">⚠ Error freqüent</div>
+    <p>Posar l'amortització al pla de tresoreria. L'amortització és una despesa, però no ix ni un euro del compte: els diners ja van eixir el dia que es va comprar la màquina.</p>
+  </div>
+</section>
+
+<section class="pagina" id="t3" data-grup="Sessió 1 · Teoria i dades" data-titol="Com es construeix" data-ico="📘">
+  <div class="etiqueta">Teoria 3</div>
+  <h2>Com es construeix un pla de tresoreria</h2>
+  <p class="entradeta">Cada columna és un mes. Cada mes segueix la mateixa operació, i el final d'un mes és el començament del següent.</p>
+
+  <div class="equacio">
+    <div class="terme">Saldo inicial<small>diners a l'inici del mes</small></div>
+    <div class="op">+</div>
+    <div class="terme cob">Cobraments<small>diners que entren</small></div>
+    <div class="op">−</div>
+    <div class="terme pag">Pagaments<small>diners que ixen</small></div>
+    <div class="op">=</div>
+    <div class="terme fin">Saldo final<small>diners a final de mes</small></div>
+  </div>
+
+  <p>El <strong>saldo final</strong> de gener és el <strong>saldo inicial</strong> de febrer, i així fins a desembre. Per això, si un mes es torça, l'efecte arrossega tots els mesos següents.</p>
+
+  <h3>Exemple: Torrons Vicent</h3>
+  <p>En Vicent fabrica torró artesà. A l'octubre i al novembre compra ametles, mel i sucre per preparar la campanya de Nadal, i els proveïdors li cobren al comptat. Les botigues li paguen a 30 dies.</p>
+
+  <table class="taula">
+    <thead><tr><th></th><th class="n">Octubre</th><th class="n">Novembre</th><th class="n">Desembre</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Saldo inicial</strong></td><td class="n">3.000</td><td class="n">500</td><td class="n neg">−2.000</td></tr>
+      <tr><td>+ Cobraments de botigues</td><td class="n">2.000</td><td class="n">2.500</td><td class="n">9.000</td></tr>
+      <tr><td>− Pagaments (matèria primera, sous, lloguer…)</td><td class="n">4.500</td><td class="n">5.000</td><td class="n">2.500</td></tr>
+      <tr class="total"><td>Saldo final</td><td class="n">500</td><td class="n neg">−2.000</td><td class="n">4.500</td></tr>
+    </tbody>
+  </table>
+
+  <div class="barres" aria-hidden="true">
+    <div class="barra"><div class="b" style="height:22%">500</div></div>
+    <div class="barra"><div class="b" style="height:0"></div></div>
+    <div class="barra"><div class="b" style="height:92%">4.500</div></div>
+  </div>
+  <div class="barres-eix" aria-hidden="true"><span>Octubre</span><span>Novembre: <b style="color:var(--roig)">−2.000</b></span><span>Desembre</span></div>
+
+  <p style="margin-top:18px">El novembre és el millor mes de producció d'en Vicent… i el pitjor per als seus diners. Ha pagat la matèria primera però encara no ha cobrat les vendes. Si ho sap a l'octubre, pot demanar una <strong>pòlissa de crèdit</strong> de 2.000 € per a novembre i tornar-la al desembre.</p>
+
+  <h3>Errors típics en fer un pla</h3>
+  <ul>
+    <li>Oblidar l'<strong>IVA</strong>: els cobraments i pagaments es fan amb IVA inclòs.</li>
+    <li>Posar les vendes el mes que es fan, quan el client paga més tard.</li>
+    <li>Incloure-hi l'amortització (no és un pagament).</li>
+    <li>Oblidar els pagaments que no són mensuals: assegurances, pagues extra, impostos trimestrals.</li>
+    <li>Escriure números a mà enmig del full: si canvia una dada, el model ja no s'actualitza.</li>
+  </ul>
+</section>
+
+<section class="pagina" id="t4" data-grup="Sessió 1 · Teoria i dades" data-titol="Quan falten diners" data-ico="📘">
+  <div class="etiqueta">Teoria 4</div>
+  <h2>Què es fa quan el pla avisa que faltaran diners?</h2>
+  <p class="entradeta">El pla de tresoreria no resol el problema, però et dona temps per resoldre'l. Aquestes són les solucions habituals.</p>
+
+  <table class="taula">
+    <thead><tr><th>Solució</th><th>Com funciona</th><th>Inconvenient</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Aportar més capital</strong></td><td>La propietària (o nous socis) posa més diners a l'empresa.</td><td>Cal tindre'ls, i el risc és seu.</td></tr>
+      <tr><td><strong>Pòlissa de crèdit</strong></td><td>El banc deixa disposar de diners fins a un límit. Només es paguen interessos pel que s'utilitza.</td><td>Té comissions i interessos.</td></tr>
+      <tr><td><strong>Negociar amb els proveïdors</strong></td><td>Pagar a 60 dies en lloc de 30, o en lloc d'al comptat.</td><td>Poden demanar preus més alts o garanties.</td></tr>
+      <tr><td><strong>Cobrar abans</strong></td><td>Demanar una paga i senyal o oferir un descompte per pagament immediat.</td><td>Es guanya menys per venda.</td></tr>
+      <tr><td><strong>Ajornar una inversió o una despesa</strong></td><td>Comprar la segona màquina uns mesos més tard.</td><td>Es pot perdre capacitat de venda.</td></tr>
+      <tr><td><strong>Ajornar impostos</strong></td><td>Demanar a Hisenda pagar l'IVA en terminis.</td><td>Té interessos i cal sol·licitar-ho.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="caixa idea">
+    <div class="titol">💡 I si sobren diners?</div>
+    <p>Tindre molts diners parats al compte tampoc és ideal: es podrien invertir, tornar deute abans o retribuir la propietària. El pla també serveix per veure quan hi ha excedent.</p>
+  </div>
+
+  <div class="caixa info">
+    <div class="titol">El pla és viu</div>
+    <p>És una previsió. Cada mes l'empresa compara el previst amb el real i actualitza els mesos següents. Per això el construirem amb fórmules: per poder canviar-lo en segons.</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     EL CAS
+     ========================================================= -->
+<section class="pagina" id="cas" data-grup="Sessió 1 · Teoria i dades" data-titol="El cas: Cafeteria El Racó" data-ico="☕">
+  <div class="etiqueta">El cas</div>
+  <h2>Cafeteria El Racó</h2>
+  <p class="entradeta">És la mateixa cafeteria amb què vas calcular el llindar de rendibilitat. Ara la seguirem durant el seu primer any, de gener a desembre.</p>
+
+  <p>La <strong>Laia Ferrer</strong> obri la Cafeteria El Racó l'1 de gener. És empresària individual (autònoma) i té una treballadora contractada. Al desembre de l'any anterior ja ha comprat la màquina de café i el mobiliari, i ha signat el préstec.</p>
+
+  <div class="targetes">
+    <div class="targeta"><div class="petit">Ticket mitjà</div><div class="gran">4,00 €</div><div class="petit">sense IVA</div></div>
+    <div class="targeta"><div class="petit">Cost variable</div><div class="gran">30 %</div><div class="petit">café, llet, brioixeria…</div></div>
+    <div class="targeta"><div class="petit">Préstec</div><div class="gran">12.000 €</div><div class="petit">al 6 % en 5 anys</div></div>
+    <div class="targeta"><div class="petit">Inversió</div><div class="gran">9.000 €</div><div class="petit">+ IVA, pagada al desembre</div></div>
+  </div>
+
+  <h3>Com cobra i com paga</h3>
+  <table class="taula">
+    <thead><tr><th>Operació</th><th>Condicions</th></tr></thead>
+    <tbody>
+      <tr><td>Clients de la cafeteria</td><td>Paguen al moment, amb un 10 % d'IVA.</td></tr>
+      <tr><td>Càtering per a una empresa del polígon</td><td>800 € al mes (sense IVA) des de març, excepte l'agost. <strong>Paga a 30 dies.</strong></td></tr>
+      <tr><td>Proveïdors de café i aliments</td><td>Al gener, com que és un client nou, cobren <strong>al comptat</strong>. A partir de febrer, <strong>a 30 dies</strong>. IVA del 10 %.</td></tr>
+      <tr><td>Lloguer, subministraments i gestoria</td><td>Es paguen cada mes, amb un 21 % d'IVA.</td></tr>
+      <tr><td>Nòmina de la treballadora</td><td>1.550 € cada mes i dues pagues extra de 1.500 € (juliol i desembre).</td></tr>
+      <tr><td>Quota d'autònoma de la Laia</td><td>300 € cada mes.</td></tr>
+      <tr><td>Assegurança i fiança del local</td><td>Es paguen al gener: 600 € i 1.800 €.</td></tr>
+      <tr><td>IVA (model 303)</td><td>Es liquida trimestralment: a l'abril, juliol, octubre i gener.</td></tr>
+      <tr><td>IVA de la inversió (1.890 €)</td><td>Hisenda el torna a l'abril.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Previsió de tiquets</h3>
+  <table class="taula">
+    <thead><tr><th>Gen</th><th>Febr</th><th>Març</th><th>Abr</th><th>Maig</th><th>Juny</th><th>Jul</th><th>Ag</th><th>Set</th><th>Oct</th><th>Nov</th><th>Des</th></tr></thead>
+    <tbody><tr><td>1.000</td><td>1.100</td><td>1.300</td><td>1.400</td><td>1.500</td><td>1.450</td><td>1.200</td><td>700</td><td>1.350</td><td>1.500</td><td>1.450</td><td>1.700</td></tr></tbody>
+  </table>
+  <p class="petit" style="color:var(--text-suau)">L'agost baixa perquè el polígon tanca per vacances. El desembre puja per les festes.</p>
+
+  <div class="caixa info">
+    <div class="titol">Simplificacions d'aquest cas</div>
+    <ul>
+      <li>La nòmina inclou en un sol import el sou i la Seguretat Social; no separem les retencions d'IRPF (model 111) ni les del lloguer (model 115).</li>
+      <li>No hi ha existències: es compra cada mes el que es ven.</li>
+      <li>Tots els aliments i begudes porten un 10 % d'IVA.</li>
+      <li>No calculem l'IRPF de la Laia.</li>
+    </ul>
+    <p>Són detalls que una empresa real sí que tindria. Els treballareu en altres activitats.</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     PAS 1
+     ========================================================= -->
+<section class="pagina" id="pas1" data-grup="Sessió 1 · Teoria i dades" data-titol="Prepara el fitxer" data-pas="1">
+  <div class="etiqueta">Pas 1 de 11</div>
+  <h2>Prepara el fitxer de Google Sheets</h2>
+  <div class="meta-pas"><span class="xip">⏱ 5 minuts</span><span class="xip or">Sessió 1</span></div>
+
+  <ol class="passos">
+    <li>Entra a <strong>Google Drive</strong> amb el teu compte del centre i crea un full de càlcul nou.</li>
+    <li>Posa-li de nom: <code class="in">Pla de tresoreria · El Racó · Nom Cognom</code>.</li>
+    <li>Comprova la configuració regional: <strong>Fitxer › Configuració › Configuració regional: Espanya</strong>. Així els decimals van amb coma i les fórmules separen els arguments amb punt i coma (<code class="in">;</code>).</li>
+    <li>Crea cinc pestanyes (botó <kbd>+</kbd> de baix a l'esquerra) i canvia'ls el nom, exactament així i en aquest ordre:
+      <br><code class="in">Dades</code> · <code class="in">Prestec</code> · <code class="in">Vendes</code> · <code class="in">Tresoreria</code> · <code class="in">Resultats</code></li>
+    <li>Comparteix el fitxer amb el teu professor o professora amb permís de <strong>lector</strong>.</li>
+  </ol>
+
+  <div class="caixa compte">
+    <div class="titol">⚠ Escriu els noms sense accents</div>
+    <p>Escriu <code class="in">Prestec</code>, no <code class="in">Préstec</code>. Les fórmules d'aquesta guia fan referència a les pestanyes pel seu nom: si no coincideix exactament, el full mostrarà un error <code class="in">#REF!</code>.</p>
+  </div>
+
+  <div class="caixa control">
+    <div class="titol">✔ Control</div>
+    <p>Tens un fitxer amb cinc pestanyes: Dades, Prestec, Vendes, Tresoreria i Resultats.</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     PAS 2
+     ========================================================= -->
+<section class="pagina" id="pas2" data-grup="Sessió 1 · Teoria i dades" data-titol="Pestanya Dades" data-pas="2">
+  <div class="etiqueta">Pas 2 de 11</div>
+  <h2>Escriu les dades del cas</h2>
+  <div class="meta-pas"><span class="xip">⏱ 15 minuts</span><span class="xip or">Sessió 1</span><span class="xip roig">Pestanya Dades</span></div>
+
+  <p>Aquesta pestanya és el <strong>tauler de control</strong> del model. Totes les xifres del cas van ací, i només ací. La resta de pestanyes les llegiran amb fórmules.</p>
+
+  <ol class="passos">
+    <li>A la cel·la <code class="in">A1</code> escriu el títol, i a <code class="in">A2</code> i <code class="in">B2</code> les capçaleres <em>Concepte</em> i <em>Valor</em>.</li>
+    <li>Copia els conceptes a la columna A i els valors a la columna B, des de la fila 3 fins a la 21, exactament en aquestes files.</li>
+    <li>Escriu els percentatges amb el símbol <code class="in">%</code> (per exemple <code class="in">6%</code>). El full els guardarà com a 0,06.</li>
+    <li>Pinta de groc les cel·les de valors (B3:B21). Així sabràs que són les úniques que pots canviar.</li>
+    <li>A la fila 22, la devolució de l'IVA de la inversió no l'escrius: la calcules amb una fórmula.</li>
+  </ol>
+
+  <div class="full-mostra" data-full="dades"></div>
+
+  <div class="formula" data-cel="B22"><code>=B7*B12</code></div>
+  <p>La inversió (9.000 €) pel 21 % d'IVA dona 1.890 €. És l'IVA que la Laia va pagar en comprar la màquina i que Hisenda li tornarà a l'abril.</p>
+
+  <div class="caixa idea">
+    <div class="titol">💡 Per què és tan important aquesta pestanya?</div>
+    <p>Imagina que la Laia aconsegueix un lloguer més barat. Si el lloguer està escrit en 12 cel·les diferents, cal canviar-lo 12 vegades (i és fàcil oblidar-ne una). Si està només a <code class="in">Dades!B13</code>, el canvies una vegada i tot el model s'actualitza.</p>
+  </div>
+
+  <div class="caixa control">
+    <div class="titol">✔ Valors de control</div>
+    <p><code class="in">B22</code> = <strong>1.890,00</strong>. Les cel·les de B3 a B21 coincideixen amb la imatge.</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     PAS 3
+     ========================================================= -->
+<section class="pagina" id="pas3" data-grup="Sessió 2 · Préstec i vendes" data-titol="Quadre del préstec" data-pas="3">
+  <div class="etiqueta">Pas 3 de 11</div>
+  <h2>Calcula el quadre del préstec</h2>
+  <div class="meta-pas"><span class="xip">⏱ 20 minuts</span><span class="xip or">Sessió 2</span><span class="xip roig">Pestanya Prestec</span></div>
+
+  <p>El banc ha prestat 12.000 € a la Laia, que els torna en 60 quotes mensuals iguals (sistema francés). Cada quota té dues parts:</p>
+  <ul>
+    <li><strong>Interessos</strong>: el preu del préstec. Són una <em>despesa</em>.</li>
+    <li><strong>Capital retornat</strong>: la part del deute que es torna. <em>No</em> és despesa, però sí és un pagament.</li>
+  </ul>
+  <p>Al principi es deu molt, així que els interessos són alts. Mes a mes el deute baixa, els interessos també, i la part de capital creix.</p>
+
+  <h3>Construeix la taula</h3>
+  <ol class="passos">
+    <li>A la fila 3 escriu les capçaleres: <em>Mes, Quota, Interessos, Capital retornat, Capital pendent</em> (columnes A a E).</li>
+    <li>A la fila 4 hi ha el <strong>mes 0</strong>: el dia que es rep el préstec. Escriu <code class="in">0</code> a A4 i porta l'import del préstec a E4.
+      <div class="formula" data-cel="E4"><code>=Dades!B4</code></div></li>
+    <li>A la fila 5, el mes 1. Escriu <code class="in">1</code> a A5. La quota es calcula amb la funció <code class="in">PAGO</code>: tipus d'interès <em>mensual</em>, nombre de quotes i import del préstec.
+      <div class="formula" data-cel="B5"><code>=PAGO(Dades!$B$5/12;Dades!$B$6;-Dades!$B$4)</code></div></li>
+    <li>Els interessos del mes són el capital pendent del mes anterior pel tipus mensual:
+      <div class="formula" data-cel="C5"><code>=E4*Dades!$B$5/12</code></div></li>
+    <li>El capital retornat és la resta de la quota:
+      <div class="formula" data-cel="D5"><code>=B5-C5</code></div></li>
+    <li>El capital pendent baixa en el que s'ha retornat:
+      <div class="formula" data-cel="E5"><code>=E4-D5</code></div></li>
+    <li>Completa la taula fins al mes 60: selecciona <code class="in">B5:E5</code>, copia-la (<kbd>Ctrl</kbd>+<kbd>C</kbd>), selecciona <code class="in">B6:E64</code> i enganxa (<kbd>Ctrl</kbd>+<kbd>V</kbd>). A la columna A, escriu <code class="in">=A5+1</code> a A6 i arrossega fins a A64.</li>
+  </ol>
+
+  <div class="full-mostra" data-full="prestec"></div>
+
+  <div class="caixa compte">
+    <div class="titol">⚠ Per què hi ha signes de dòlar ($)?</div>
+    <p><code class="in">Dades!$B$5</code> és una <strong>referència absoluta</strong>: quan copies la fórmula cap avall, continua apuntant a la mateixa cel·la. En canvi, <code class="in">E4</code> és relativa: a la fila següent es convertirà en <code class="in">E5</code>, que és just el que volem.</p>
+    <p>Truc: escriu la referència i prem <kbd>F4</kbd> per afegir els dòlars.</p>
+  </div>
+
+  <div class="caixa idea">
+    <div class="titol">💡 Per què hi ha un signe menys a <code class="in">PAGO</code>?</div>
+    <p>La funció veu el préstec des del punt de vista del banc: si rep 12.000 €, has de pagar quotes en negatiu. Posant <code class="in">-Dades!$B$4</code> la quota ix en positiu, que és més còmode.</p>
+  </div>
+
+  <div class="caixa control">
+    <div class="titol">✔ Valors de control</div>
+    <ul>
+      <li>Quota (<code class="in">B5</code>): <strong>231,99 €</strong></li>
+      <li>Interessos del primer mes (<code class="in">C5</code>): <strong>60,00 €</strong></li>
+      <li>Capital pendent al final de l'any, mes 12 (<code class="in">E16</code>): <strong>9.878,36 €</strong></li>
+      <li>Capital pendent al mes 60 (<code class="in">E64</code>): <strong>0,00 €</strong>. Si no és zero, revisa els dòlars.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- =========================================================
+     PAS 4
+     ========================================================= -->
+<section class="pagina" id="pas4" data-grup="Sessió 2 · Préstec i vendes" data-titol="Previsió de vendes" data-pas="4">
+  <div class="etiqueta">Pas 4 de 11</div>
+  <h2>Fes la previsió de vendes</h2>
+  <div class="meta-pas"><span class="xip">⏱ 25 minuts</span><span class="xip or">Sessió 2</span><span class="xip roig">Pestanya Vendes</span></div>
+
+  <p>Aquesta pestanya calcula, per a cada mes, les vendes, l'IVA que es cobra als clients i el que costen els productes que es venen. És la base de la resta del model.</p>
+
+  <h3>L'estructura dels mesos</h3>
+  <p>Aquesta estructura es repetirà a les pestanyes <em>Vendes</em>, <em>Tresoreria</em> i <em>Resultats</em>: els mesos en columnes de la B (gener) a la M (desembre), i la columna N per als totals.</p>
+  <ol class="passos">
+    <li>A la fila 2 escriu el <strong>número del mes</strong>: <code class="in">1</code> a B2, <code class="in">2</code> a C2… fins a <code class="in">12</code> a M2. (Escriu 1 i 2, selecciona les dues cel·les i arrossega cap a la dreta.) Ens servirà per a les fórmules que depenen del mes.</li>
+    <li>A la fila 3 escriu els noms: Gen, Febr, Març… Des, i <em>TOTAL</em> a N3.</li>
+    <li>A la columna A escriu els conceptes de les files 4 a 10, com a la imatge.</li>
+  </ol>
+
+  <div class="full-mostra" data-full="vendes"></div>
+
+  <h3>Les fórmules</h3>
+  <ol class="passos">
+    <li><strong>Fila 4 · Tiquets venuts.</strong> És una previsió: escriu els tiquets de cada mes a mà (els tens a la pàgina del cas). És l'única fila d'aquesta pestanya amb números escrits a mà, així que pinta-la de groc.</li>
+    <li><strong>Fila 5 · Vendes de la cafeteria</strong>: tiquets pel preu mitjà. Escriu-la a B5 i arrossega fins a M5.
+      <div class="formula" data-cel="B5"><code>=B4*Dades!$B$9</code></div></li>
+    <li><strong>Fila 6 · Vendes de càtering.</strong> Gener i febrer encara no n'hi ha: escriu <code class="in">0</code> a B6 i C6. De març a desembre, 800 € al mes, llevat d'agost (<code class="in">0</code> a I6):
+      <div class="formula" data-cel="D6"><code>=Dades!$B$21</code></div></li>
+    <li><strong>Fila 7 · Total de vendes</strong>:
+      <div class="formula" data-cel="B7"><code>=B5+B6</code></div></li>
+    <li><strong>Fila 8 · IVA repercutit</strong>: el que cobrem als clients per compte d'Hisenda.
+      <div class="formula" data-cel="B8"><code>=B7*Dades!$B$11</code></div></li>
+    <li><strong>Fila 9 · Compres</strong>: el cost variable dels productes venuts (30 % de les vendes).
+      <div class="formula" data-cel="B9"><code>=B7*Dades!$B$10</code></div></li>
+    <li><strong>Fila 10 · IVA suportat de les compres</strong>: el que paguem als proveïdors per compte d'Hisenda.
+      <div class="formula" data-cel="B10"><code>=B9*Dades!$B$11</code></div></li>
+    <li><strong>Columna N · Totals.</strong> A N4 suma tot l'any i arrossega fins a N10:
+      <div class="formula" data-cel="N4"><code>=SUMA(B4:M4)</code></div></li>
+  </ol>
+
+  <div class="caixa idea">
+    <div class="titol">💡 Truc per anar ràpid</div>
+    <p>Escriu les fórmules de la columna B (B5, B7, B8, B9 i B10), selecciona <code class="in">B5:B10</code> i arrossega el quadradet blau de la cantonada fins a la columna M. Després torna a posar els valors de la fila 6 que no són fórmula (gener, febrer i agost).</p>
+  </div>
+
+  <div class="caixa control">
+    <div class="titol">✔ Valors de control (columna N)</div>
+    <ul>
+      <li>Tiquets de l'any: <strong>15.650</strong></li>
+      <li>Total vendes (<code class="in">N7</code>): <strong>69.800,00 €</strong></li>
+      <li>IVA repercutit (<code class="in">N8</code>): <strong>6.980,00 €</strong></li>
+      <li>Compres (<code class="in">N9</code>): <strong>20.940,00 €</strong></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =========================================================
+     PAS 5
+     ========================================================= -->
+<section class="pagina" id="pas5" data-grup="Sessió 3 · El pla de tresoreria" data-titol="Estructura i cobraments" data-pas="5">
+  <div class="etiqueta">Pas 5 de 11</div>
+  <h2>Munta l'estructura i els cobraments</h2>
+  <div class="meta-pas"><span class="xip">⏱ 15 minuts</span><span class="xip or">Sessió 3</span><span class="xip roig">Pestanya Tresoreria</span></div>
+
+  <p>Arribem al cor de l'activitat. Recorda la fórmula de cada mes:</p>
+  <div class="equacio">
+    <div class="terme">Saldo inicial</div><div class="op">+</div>
+    <div class="terme cob">Cobraments</div><div class="op">−</div>
+    <div class="terme pag">Pagaments</div><div class="op">=</div>
+    <div class="terme fin">Saldo final</div>
+  </div>
+
+  <ol class="passos">
+    <li>Copia les files 2 i 3 de la pestanya Vendes (número i nom del mes) i enganxa-les a les files 2 i 3 de Tresoreria.</li>
+    <li>Escriu a la columna A tots els conceptes del pla, de la fila 4 a la 22 (els veuràs a les imatges d'aquest pas i del següent). Deixa les files 5 i 10 com a títols de bloc i pinta-les.</li>
+  </ol>
+
+  <div class="full-mostra" data-full="tresCob"></div>
+
+  <h3>Saldo inicial de gener</h3>
+  <p>Al gener la Laia té el que va aportar més el que li va prestar el banc, menys el que va pagar per la màquina i el mobiliari (amb IVA):</p>
+  <div class="formula" data-cel="B4"><code>=Dades!B3+Dades!B4-Dades!B7*(1+Dades!B12)</code></div>
+  <p>La resta de saldos inicials els farem al pas 7.</p>
+
+  <h3>Cobraments</h3>
+  <ol class="passos">
+    <li><strong>Vendes de la cafeteria.</strong> Es cobren el mateix mes, amb IVA. Escriu a B6 i arrossega fins a M6:
+      <div class="formula" data-cel="B6"><code>=Vendes!B5*(1+Dades!$B$11)</code></div></li>
+    <li><strong>Càtering.</strong> Es cobra <em>el mes següent</em>. Al gener no es cobra res (<code class="in">0</code> a B7). Al febrer es cobra el que es va vendre al gener: fixa't que la fórmula de la columna C apunta a la columna B de Vendes.
+      <div class="formula" data-cel="C7"><code>=Vendes!B6*(1+Dades!$B$11)</code></div>
+      Arrossega des de C7 fins a M7.</li>
+    <li><strong>Devolució de l'IVA de la inversió.</strong> Només a l'abril. Escriu <code class="in">0</code> a tots els mesos menys a l'abril (E8):
+      <div class="formula" data-cel="E8"><code>=Dades!B22</code></div></li>
+    <li><strong>Total cobraments</strong>, de B9 a M9, i totals de l'any a la columna N:
+      <div class="formula" data-cel="B9"><code>=SUMA(B6:B8)</code></div>
+      <div class="formula" data-cel="N6"><code>=SUMA(B6:M6)</code></div></li>
+  </ol>
+
+  <div class="caixa idea">
+    <div class="titol">💡 Desplaçar una columna = cobrar més tard</div>
+    <p>Fixa't en el truc del càtering: si el client paga a 30 dies, la fórmula de cada mes apunta a la <strong>columna anterior</strong> de Vendes. Si pagara a 60 dies, apuntaria dues columnes enrere. Ho provaràs als escenaris.</p>
+  </div>
+
+  <div class="caixa control">
+    <div class="titol">✔ Valors de control</div>
+    <ul>
+      <li>Saldo inicial de gener (<code class="in">B4</code>): <strong>2.110,00 €</strong></li>
+      <li>Cobraments de gener (<code class="in">B9</code>): <strong>4.400,00 €</strong></li>
+      <li>Cobraments d'abril (<code class="in">E9</code>): <strong>8.930,00 €</strong></li>
+      <li>Total cobraments de l'any (<code class="in">N9</code>): <strong>77.790,00 €</strong></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =========================================================
+     PAS 6
+     ========================================================= -->
+<section class="pagina" id="pas6" data-grup="Sessió 3 · El pla de tresoreria" data-titol="Pagaments" data-pas="6">
+  <div class="etiqueta">Pas 6 de 11</div>
+  <h2>Afegeix els pagaments</h2>
+  <div class="meta-pas"><span class="xip">⏱ 20 minuts</span><span class="xip or">Sessió 3</span><span class="xip roig">Pestanya Tresoreria</span></div>
+
+  <p>Cada fila és un tipus de pagament. Escriu la fórmula a la columna B i arrossega fins a la M, tret que s'indique una altra cosa.</p>
+
+  <div class="full-mostra" data-full="tresPag"></div>
+
+  <h3>Les fórmules</h3>
+  <ol class="passos">
+    <li><strong>Proveïdors (fila 11).</strong> Aquesta és la fila més delicada. Al gener paguen <em>al comptat</em> les compres de gener. Al febrer no es paga res (les compres de febrer es pagaran al març). Des de març, cada mes es paguen les compres del mes anterior.
+      <div class="formula" data-cel="B11"><code>=Vendes!B9*(1+Dades!$B$11)</code></div>
+      <div class="formula" data-cel="C11"><code>0</code></div>
+      <div class="formula" data-cel="D11"><code>=Vendes!C9*(1+Dades!$B$11)</code></div>
+      Arrossega des de D11 fins a M11.</li>
+    <li><strong>Lloguer, subministraments i gestoria (files 12, 15 i 16)</strong>: import sense IVA més el 21 %.
+      <div class="formula" data-cel="B12"><code>=Dades!$B$13*(1+Dades!$B$12)</code></div>
+      <div class="formula" data-cel="B15"><code>=Dades!$B$17*(1+Dades!$B$12)</code></div>
+      <div class="formula" data-cel="B16"><code>=Dades!$B$18*(1+Dades!$B$12)</code></div></li>
+    <li><strong>Nòmines (fila 13).</strong> Cada mes la nòmina, i al juliol (mes 7) i al desembre (mes 12) també la paga extra. Ací fem servir el número de mes de la fila 2:
+      <div class="formula" data-cel="B13"><code>=Dades!$B$14+SI(O(B$2=7;B$2=12);Dades!$B$15;0)</code></div>
+      Es llig així: <em>la nòmina, més la paga extra si el mes és el 7 o el 12; si no, més zero</em>.</li>
+    <li><strong>Quota d'autònoma (fila 14)</strong>:
+      <div class="formula" data-cel="B14"><code>=Dades!$B$16</code></div></li>
+    <li><strong>Assegurança i fiança (files 17 i 18)</strong>: només al gener (mes 1).
+      <div class="formula" data-cel="B17"><code>=SI(B$2=1;Dades!$B$19;0)</code></div>
+      <div class="formula" data-cel="B18"><code>=SI(B$2=1;Dades!$B$20;0)</code></div></li>
+    <li><strong>Quota del préstec (fila 19)</strong>: la mateixa cada mes.
+      <div class="formula" data-cel="B19"><code>=Prestec!$B$5</code></div></li>
+    <li><strong>Liquidació d'IVA (fila 20)</strong>: de moment escriu <code class="in">0</code> a tots els mesos. La completaràs al pas 8.</li>
+    <li><strong>Total pagaments (fila 21)</strong> i totals de l'any a la columna N:
+      <div class="formula" data-cel="B21"><code>=SUMA(B11:B20)</code></div></li>
+  </ol>
+
+  <div class="caixa compte">
+    <div class="titol">⚠ Què NO va al pla de tresoreria</div>
+    <p>L'amortització (150 €/mes) no apareix enlloc: no és un pagament. Tampoc la compra de la màquina, que ja es va pagar al desembre de l'any anterior i està descomptada del saldo inicial.</p>
+  </div>
+
+  <div class="caixa control">
+    <div class="titol">✔ Valors de control (amb la fila d'IVA a zero)</div>
+    <ul>
+      <li>Pagaments de gener (<code class="in">B21</code>): <strong>7.314,49 €</strong></li>
+      <li>Pagaments de febrer (<code class="in">C21</code>): <strong>3.594,49 €</strong></li>
+      <li>Nòmines de l'any (<code class="in">N13</code>): <strong>21.600,00 €</strong></li>
+      <li>Total pagaments de l'any (<code class="in">N21</code>): <strong>69.059,88 €</strong></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =========================================================
+     PAS 7
+     ========================================================= -->
+<section class="pagina" id="pas7" data-grup="Sessió 3 · El pla de tresoreria" data-titol="Saldos i alertes" data-pas="7">
+  <div class="etiqueta">Pas 7 de 11</div>
+  <h2>Calcula els saldos i posa una alerta</h2>
+  <div class="meta-pas"><span class="xip">⏱ 15 minuts</span><span class="xip or">Sessió 3</span><span class="xip roig">Pestanya Tresoreria</span></div>
+
+  <ol class="passos">
+    <li><strong>Saldo final (fila 22)</strong>: saldo inicial més cobraments menys pagaments. Escriu a B22 i arrossega fins a M22:
+      <div class="formula" data-cel="B22"><code>=B4+B9-B21</code></div></li>
+    <li><strong>Saldo inicial de febrer a desembre (fila 4)</strong>: és el saldo final del mes anterior. Escriu a C4 i arrossega fins a M4:
+      <div class="formula" data-cel="C4"><code>=B22</code></div></li>
+    <li><strong>Alerta en roig.</strong> Selecciona <code class="in">B4:M4</code> i <code class="in">B22:M22</code> (amb <kbd>Ctrl</kbd>). Ves a <strong>Format › Format condicional</strong>: <em>Format de cel·les si… › És menor que › 0</em>. Tria fons roig clar i text roig.</li>
+    <li><strong>Dos indicadors.</strong> A A29 escriu <em>Saldo més baix de l'any</em> i a A30 <em>Mesos en negatiu</em>:
+      <div class="formula" data-cel="B29"><code>=MIN(B22:M22)</code></div>
+      <div class="formula" data-cel="B30"><code>=CONTAR.SI(B22:M22;"&lt;0")</code></div></li>
+  </ol>
+
+  <div class="full-mostra" data-full="tresSaldo"></div>
+
+  <div class="caixa nadal">
+    <div class="titol"><span class="estel">★</span> Ja ho tens!</div>
+    <p>El gener ix en roig: <strong>−804,49 €</strong>. La Laia ha de pagar de cop l'assegurança, la fiança i les compres al comptat, i la cafeteria encara ven poc. Al febrer ja es recupera perquè no paga proveïdors (les compres de febrer es paguen al març).</p>
+    <p>Pensa-ho: amb quins diners pagaria la Laia la nòmina del 31 de gener?</p>
+  </div>
+
+  <div class="caixa control">
+    <div class="titol">✔ Valors de control (encara sense IVA)</div>
+    <ul>
+      <li>Saldo final de gener (<code class="in">B22</code>): <strong>−804,49 €</strong> (en roig)</li>
+      <li>Saldo final de febrer (<code class="in">C22</code>): <strong>441,01 €</strong></li>
+      <li>Saldo final de març (<code class="in">D22</code>): <strong>1.114,52 €</strong></li>
+      <li>Saldo final de desembre (<code class="in">M22</code>): <strong>10.840,08 €</strong>. Canviarà quan afegeixes l'IVA.</li>
+      <li>Mesos en negatiu (<code class="in">B30</code>): <strong>1</strong></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =========================================================
+     PAS 8
+     ========================================================= -->
+<section class="pagina" id="pas8" data-grup="Sessió 4 · IVA, resultats i escenaris" data-titol="Liquidació d'IVA" data-pas="8">
+  <div class="etiqueta">Pas 8 de 11</div>
+  <h2>Afegeix la liquidació trimestral d'IVA</h2>
+  <div class="meta-pas"><span class="xip">⏱ 15 minuts</span><span class="xip or">Sessió 4</span><span class="xip roig">Pestanya Tresoreria</span></div>
+
+  <p>L'IVA que la Laia cobra als clients no és seu: el guarda per a Hisenda. Cada trimestre presenta el <strong>model 303</strong>:</p>
+  <div class="equacio">
+    <div class="terme">IVA repercutit<small>el que ha cobrat</small></div><div class="op">−</div>
+    <div class="terme">IVA suportat<small>el que ha pagat</small></div><div class="op">=</div>
+    <div class="terme fin">A ingressar<small>si el resultat és positiu</small></div>
+  </div>
+  <p>L'IVA del primer trimestre (gener, febrer i març) es paga a l'<strong>abril</strong>; el del segon, al <strong>juliol</strong>; el del tercer, a l'<strong>octubre</strong>; i el del quart, al <strong>gener</strong> de l'any següent.</p>
+
+  <h3>Bloc de càlcul de l'IVA</h3>
+  <ol class="passos">
+    <li>A A24 escriu el títol <em>CÀLCUL DE L'IVA</em> i a A25:A27 els tres conceptes.</li>
+    <li><strong>IVA repercutit</strong> (fila 25): el portem de Vendes.
+      <div class="formula" data-cel="B25"><code>=Vendes!B8</code></div></li>
+    <li><strong>IVA suportat</strong> (fila 26): el de les compres, més el 21 % del lloguer, els subministraments i la gestoria.
+      <div class="formula" data-cel="B26"><code>=Vendes!B10+(Dades!$B$13+Dades!$B$17+Dades!$B$18)*Dades!$B$12</code></div></li>
+    <li><strong>Diferència</strong> (fila 27):
+      <div class="formula" data-cel="B27"><code>=B25-B26</code></div>
+      Arrossega les tres files fins a la columna M, i fes el total a la N.</li>
+  </ol>
+
+  <div class="full-mostra" data-full="iva"></div>
+
+  <h3>Els pagaments del model 303</h3>
+  <p>Ara substitueix els zeros de la fila 20 a l'abril, al juliol i a l'octubre. Cada fórmula suma la diferència dels tres mesos del trimestre anterior. <code class="in">MAX</code> evita que es pose un pagament negatiu si un trimestre ix a compensar.</p>
+  <div class="formula" data-cel="E20 (abril)"><code>=MAX(0;SUMA(B27:D27))</code></div>
+  <div class="formula" data-cel="H20 (juliol)"><code>=MAX(0;SUMA(E27:G27))</code></div>
+  <div class="formula" data-cel="K20 (octubre)"><code>=MAX(0;SUMA(H27:J27))</code></div>
+
+  <div class="full-mostra" data-full="iva303"></div>
+
+  <div class="caixa idea">
+    <div class="titol">💡 I el quart trimestre?</div>
+    <p>L'IVA d'octubre a desembre (<strong>682,50 €</strong>) es paga al gener de l'any següent. No apareix en aquest pla, però la Laia el té al compte a 31 de desembre… i no és seu. Ho tindràs en compte al pas 10.</p>
+  </div>
+
+  <div class="caixa control">
+    <div class="titol">✔ Valors de control</div>
+    <ul>
+      <li>IVA a pagar a l'abril (<code class="in">E20</code>): <strong>220,50 €</strong></li>
+      <li>IVA a pagar al juliol (<code class="in">H20</code>): <strong>598,50 €</strong></li>
+      <li>IVA a pagar a l'octubre (<code class="in">K20</code>): <strong>234,50 €</strong></li>
+      <li>Total pagaments de l'any (<code class="in">N21</code>): <strong>70.113,38 €</strong></li>
+      <li>Saldo final de desembre (<code class="in">M22</code>): <strong>9.786,58 €</strong></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =========================================================
+     PAS 9
+     ========================================================= -->
+<section class="pagina" id="pas9" data-grup="Sessió 4 · IVA, resultats i escenaris" data-titol="Compte de resultats" data-pas="9">
+  <div class="etiqueta">Pas 9 de 11</div>
+  <h2>Construeix el compte de resultats</h2>
+  <div class="meta-pas"><span class="xip">⏱ 15 minuts</span><span class="xip or">Sessió 4</span><span class="xip roig">Pestanya Resultats</span></div>
+
+  <p>Ara mirem la mateixa cafeteria amb les altres ulleres: les del <strong>benefici</strong>. Ací van els ingressos i les despeses del mes en què es produeixen, <strong>sense IVA</strong> i encara que es paguen en un altre moment. Les despeses van en negatiu.</p>
+
+  <ol class="passos">
+    <li>Copia les files 2 i 3 de Vendes a les files 2 i 3 de Resultats, i escriu els conceptes a la columna A.</li>
+    <li>Escriu aquestes fórmules a la columna B i arrossega fins a la M:</li>
+  </ol>
+
+  <div class="formula" data-cel="B4"><code>=Vendes!B7</code></div>
+  <div class="formula" data-cel="B5"><code>=-Vendes!B9</code></div>
+  <div class="formula" data-cel="B6"><code>=-Dades!$B$13</code></div>
+  <div class="formula" data-cel="B7"><code>=-(Dades!$B$14*12+Dades!$B$15*2)/12</code></div>
+  <div class="formula" data-cel="B8"><code>=-Dades!$B$16</code></div>
+  <div class="formula" data-cel="B9"><code>=-Dades!$B$17</code></div>
+  <div class="formula" data-cel="B10"><code>=-Dades!$B$18</code></div>
+  <div class="formula" data-cel="B11"><code>=-Dades!$B$19/12</code></div>
+  <div class="formula" data-cel="B12"><code>=-Dades!$B$7/Dades!$B$8/12</code></div>
+  <div class="formula" data-cel="B13"><code>=-INDICE(Prestec!$C$5:$C$64;B$2)</code></div>
+  <div class="formula" data-cel="B14"><code>=SUMA(B4:B13)</code></div>
+  <div class="formula" data-cel="B15"><code>=B14</code></div>
+  <div class="formula" data-cel="C15"><code>=B15+C14</code></div>
+
+  <div class="full-mostra" data-full="resultats"></div>
+
+  <h3>Què fa cada fórmula especial?</h3>
+  <ul>
+    <li><strong>Personal (fila 7):</strong> 12 nòmines més 2 pagues extra, repartides en 12 mesos. Són 1.800 € cada mes, encara que al juliol i al desembre se'n paguen 3.050.</li>
+    <li><strong>Assegurança (fila 11):</strong> 600 € repartits en 12 mesos.</li>
+    <li><strong>Amortització (fila 12):</strong> 9.000 € entre 5 anys entre 12 mesos.</li>
+    <li><strong>Interessos (fila 13):</strong> <code class="in">INDICE</code> busca a la columna C de Prestec la fila que correspon al número de mes. Al gener agafa la primera (60,00), al febrer la segona (59,14)…</li>
+    <li><strong>Resultat acumulat (fila 15):</strong> el benefici des de gener fins a aquell mes. A partir de C15, arrossega la fórmula <code class="in">=B15+C14</code>.</li>
+  </ul>
+
+  <div class="caixa control">
+    <div class="titol">✔ Valors de control</div>
+    <ul>
+      <li>Resultat de gener (<code class="in">B14</code>): <strong>−810,00 €</strong></li>
+      <li>Resultat d'agost (<code class="in">I14</code>): <strong>−1.643,89 €</strong></li>
+      <li>Primer mes amb resultat acumulat positiu: <strong>abril</strong> (<code class="in">E15</code> = 125,18 €)</li>
+      <li>Benefici de l'any (<code class="in">N14</code>): <strong>5.597,71 €</strong></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =========================================================
+     PAS 10
+     ========================================================= -->
+<section class="pagina" id="pas10" data-grup="Sessió 4 · IVA, resultats i escenaris" data-titol="Benefici o diners?" data-pas="10">
+  <div class="etiqueta">Pas 10 de 11</div>
+  <h2>Benefici o diners? Compara i fes el gràfic</h2>
+  <div class="meta-pas"><span class="xip">⏱ 10 minuts</span><span class="xip or">Sessió 4</span><span class="xip roig">Pestanya Resultats</span></div>
+
+  <p>La cafeteria ha guanyat 5.597,71 € en tot l'any, però el saldo del banc ha pujat 7.676,58 €. I mes a mes tampoc van a la par: a l'agost la cafeteria perd 1.643,89 € i, tot i això, el saldo continua sent positiu. Ara explicarem per què.</p>
+
+  <h3>La comparació</h3>
+  <ol class="passos">
+    <li>A partir de la fila 17 de Resultats, escriu el bloc de la imatge.</li>
+    <li>Les tres primeres xifres:
+      <div class="formula" data-cel="B18"><code>=N14</code></div>
+      <div class="formula" data-cel="B19"><code>=Tresoreria!M22-Tresoreria!B4</code></div>
+      <div class="formula" data-cel="B20"><code>=B19-B18</code></div></li>
+    <li>Les partides que expliquen la diferència:
+      <div class="formula" data-cel="B23"><code>=-N12</code></div>
+      <div class="formula" data-cel="B24"><code>=-SUMA(Prestec!D5:D16)</code></div>
+      <div class="formula" data-cel="B25"><code>=-Dades!B20</code></div>
+      <div class="formula" data-cel="B26"><code>=Dades!B22</code></div>
+      <div class="formula" data-cel="B27"><code>=Vendes!M9</code></div>
+      <div class="formula" data-cel="B28"><code>=-Vendes!M6</code></div>
+      <div class="formula" data-cel="B29"><code>=SUMA(Tresoreria!B27:M27)-Tresoreria!N20+Vendes!M10-Vendes!M6*Dades!B11</code></div>
+      <div class="formula" data-cel="B30"><code>=SUMA(B23:B29)</code></div></li>
+  </ol>
+
+  <div class="full-mostra" data-full="comparacio"></div>
+
+  <div class="caixa idea">
+    <div class="titol">💡 Llig la taula en veu alta</div>
+    <ul>
+      <li>L'<strong>amortització</strong> redueix el benefici, però no els diners.</li>
+      <li>El <strong>capital del préstec</strong> i la <strong>fiança</strong> redueixen els diners, però no el benefici.</li>
+      <li>La <strong>devolució d'IVA</strong> augmenta els diners, però no és un ingrés.</li>
+      <li>Les <strong>compres de desembre</strong> ja són despesa, però es pagaran al gener.</li>
+      <li>El <strong>càtering de desembre</strong> ja és ingrés, però es cobrarà al gener.</li>
+      <li>Part dels diners del compte és <strong>IVA que cal pagar a Hisenda</strong> al gener.</li>
+    </ul>
+  </div>
+
+  <h3>El gràfic</h3>
+  <ol class="passos">
+    <li>A les files 33 a 35 de Resultats prepara les dades del gràfic: els mesos, el saldo de tresoreria i el benefici acumulat.
+      <div class="formula" data-cel="B33"><code>=Tresoreria!B3</code></div>
+      <div class="formula" data-cel="B34"><code>=Tresoreria!B22</code></div>
+      <div class="formula" data-cel="B35"><code>=B15</code></div>
+      Arrossega fins a la columna M.</li>
+    <li>Selecciona <code class="in">A33:M35</code> i ves a <strong>Insereix › Gràfic</strong>. Tria un <strong>gràfic de línies</strong>.</li>
+    <li>Posa-li el títol <em>Diners i benefici del primer any</em>.</li>
+  </ol>
+
+  <div class="full-mostra" data-full="grafic"></div>
+
+  <div class="caixa control">
+    <div class="titol">✔ Valors de control</div>
+    <ul>
+      <li>Diferència a explicar (<code class="in">B20</code>): <strong>2.078,86 €</strong></li>
+      <li>Total de les partides (<code class="in">B30</code>): <strong>2.078,86 €</strong>. Si els dos coincideixen, el model quadra.</li>
+      <li>El gràfic mostra dues línies: la del saldo comença en negatiu al gener, i la del benefici acumulat creua el zero a l'abril.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- =========================================================
+     PAS 11
+     ========================================================= -->
+<section class="pagina" id="pas11" data-grup="Sessió 4 · IVA, resultats i escenaris" data-titol="Escenaris" data-pas="11">
+  <div class="etiqueta">Pas 11 de 11</div>
+  <h2>Posa a prova el model: escenaris</h2>
+  <div class="meta-pas"><span class="xip">⏱ 10 minuts (o més)</span><span class="xip or">Sessió 4</span><span class="xip roig">Totes les pestanyes</span></div>
+
+  <p>Ara ve el millor: fer preguntes al model. Un pla de tresoreria serveix per decidir <strong>abans</strong> que passen les coses.</p>
+
+  <ol class="passos">
+    <li>Fes una còpia del fitxer: <strong>Fitxer › Fes una còpia</strong>, i anomena-la <code class="in">… · ESCENARIS</code>. Així no espatlles el model bo.</li>
+    <li>Per a cada escenari, fes el canvi, anota els resultats a la taula i <strong>torna a posar la dada original</strong> abans del següent.</li>
+  </ol>
+
+  <table class="taula">
+    <thead><tr><th>Escenari</th><th>Què canvies</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A.</strong> Quin és el capital mínim que hauria d'aportar la Laia perquè cap mes quede en negatiu?</td><td><code class="in">Dades!B3</code>. Prova valors fins que <code class="in">Tresoreria!B30</code> siga 0.</td></tr>
+      <tr><td><strong>B.</strong> I si el préstec fora a 3 anys en lloc de 5?</td><td><code class="in">Dades!B6</code> = 36</td></tr>
+      <tr><td><strong>C.</strong> I si la cafeteria tanca tot l'agost per vacances?</td><td>Tiquets d'agost (<code class="in">Vendes!I4</code>) = 0. Les despeses fixes continuen.</td></tr>
+      <tr><td><strong>D.</strong> I si l'empresa del càtering paga a 60 dies?</td><td>Fila 7 de Tresoreria: cada mes ha d'apuntar <em>dues</em> columnes enrere a Vendes (febrer = 0, març = <code class="in">=Vendes!B6*…</code>).</td></tr>
+      <tr><td><strong>E.</strong> I si el propietari del local puja el lloguer a 1.100 €?</td><td><code class="in">Dades!B13</code> = 1.100</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Taula de resultats</h3>
+  <p>Copia aquesta taula en una pestanya nova anomenada <code class="in">Escenaris</code> i completa-la.</p>
+  <table class="taula">
+    <thead><tr><th>Escenari</th><th class="n">Saldo més baix</th><th class="n">Mes del saldo més baix</th><th class="n">Mesos en negatiu</th><th class="n">Saldo a 31/12</th><th class="n">Benefici anual</th></tr></thead>
+    <tbody>
+      <tr><td>Original</td><td class="n">−804,49</td><td class="n">Gener</td><td class="n">1</td><td class="n">9.786,58</td><td class="n">5.597,71</td></tr>
+      <tr><td>A</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>B</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>C</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>D</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>E</td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Per pensar</h3>
+  <ul>
+    <li>En quins escenaris canvia el benefici però no gaire els diners? I al revés?</li>
+    <li>A l'escenari B la quota puja. Per què el benefici quasi no canvia?</li>
+    <li>Si fores la Laia, quina solució de la <a href="#t4">Teoria 4</a> triaries per al gener? Per què?</li>
+  </ul>
+
+  <div class="caixa nadal">
+    <div class="titol"><span class="estel">★</span> Has acabat el model</div>
+    <p>Guarda el fitxer i comprova que tots els valors de control coincideixen. En la pròxima sessió faràs un qüestionari on hauràs de fer servir el model per respondre preguntes noves.</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     GLOSSARI
+     ========================================================= -->
+<section class="pagina" id="glossari" data-grup="Consulta" data-titol="Glossari" data-ico="📖">
+  <div class="etiqueta">Consulta</div>
+  <h2>Glossari</h2>
+
+  <table class="taula">
+    <tbody>
+      <tr><td><strong>Amortització</strong></td><td>Repartiment del cost d'un bé que dura anys (una màquina) entre els anys de vida útil. És despesa, però no és pagament.</td></tr>
+      <tr><td><strong>Cobrament</strong></td><td>Entrada real de diners a la caixa o al banc.</td></tr>
+      <tr><td><strong>Despesa</strong></td><td>Consum de recursos que redueix el benefici. S'anota quan es produeix, encara que es pague més tard.</td></tr>
+      <tr><td><strong>Fiança</strong></td><td>Diners que es deixen al propietari del local com a garantia. Es recuperen en acabar el contracte.</td></tr>
+      <tr><td><strong>Ingrés</strong></td><td>Valor de les vendes o serveis que augmenta el benefici. S'anota quan es ven, encara que es cobre més tard.</td></tr>
+      <tr><td><strong>IVA repercutit</strong></td><td>IVA que l'empresa cobra als clients. L'ha d'ingressar a Hisenda.</td></tr>
+      <tr><td><strong>IVA suportat</strong></td><td>IVA que l'empresa paga als proveïdors. Es descompta del repercutit.</td></tr>
+      <tr><td><strong>Meritació</strong></td><td>Criteri comptable: ingressos i despeses s'anoten quan es produeixen, no quan es cobren o es paguen.</td></tr>
+      <tr><td><strong>Model 303</strong></td><td>Declaració trimestral de l'IVA.</td></tr>
+      <tr><td><strong>Pagament</strong></td><td>Eixida real de diners de la caixa o del banc.</td></tr>
+      <tr><td><strong>Pòlissa de crèdit</strong></td><td>Contracte amb el banc que permet disposar de diners fins a un límit. Només es paguen interessos pel que s'utilitza.</td></tr>
+      <tr><td><strong>Referència absoluta</strong></td><td>Referència a una cel·la que no canvia en copiar la fórmula (<code class="in">$B$5</code>).</td></tr>
+      <tr><td><strong>Saldo</strong></td><td>Diners disponibles en un moment: saldo inicial + cobraments − pagaments.</td></tr>
+      <tr><td><strong>Sistema francés</strong></td><td>Sistema de devolució d'un préstec amb quotes iguals cada mes.</td></tr>
+      <tr><td><strong>Tresoreria</strong></td><td>Diners líquids de l'empresa: caixa i comptes bancaris.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Funcions de Google Sheets que has fet servir</h3>
+  <table class="taula">
+    <thead><tr><th>Castellà</th><th>Anglés</th><th>Per a què</th></tr></thead>
+    <tbody>
+      <tr><td><code class="in">SUMA</code></td><td><code class="in">SUM</code></td><td>Suma un rang.</td></tr>
+      <tr><td><code class="in">PAGO</code></td><td><code class="in">PMT</code></td><td>Quota d'un préstec amb quotes iguals.</td></tr>
+      <tr><td><code class="in">SI</code></td><td><code class="in">IF</code></td><td>Un valor o un altre segons una condició.</td></tr>
+      <tr><td><code class="in">O</code></td><td><code class="in">OR</code></td><td>Cert si es compleix alguna de les condicions.</td></tr>
+      <tr><td><code class="in">MAX</code> / <code class="in">MIN</code></td><td><code class="in">MAX</code> / <code class="in">MIN</code></td><td>El valor més gran / més menut.</td></tr>
+      <tr><td><code class="in">CONTAR.SI</code></td><td><code class="in">COUNTIF</code></td><td>Compta les cel·les que compleixen una condició.</td></tr>
+      <tr><td><code class="in">INDICE</code></td><td><code class="in">INDEX</code></td><td>Torna el valor d'una posició d'un rang.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="caixa info">
+    <div class="titol">Pròximament</div>
+    <p>Qüestionari de comprovació del model.</p>
+  </div>
+</section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
